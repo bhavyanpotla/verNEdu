@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VEdu — Classroom Display</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Prebuilt copy of the same Tailwind utilities, so the design holds
+         even when the CDN is unreachable or the page is opened offline. -->
+    <link rel="stylesheet" href="/css/tailwind.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/classroom-display.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+
+    <main class="dp" id="dp-main" style="--accent:138,180,255;--c1:#8ab4ff">
+      <div class="dp-glow"></div>
+
+      <div class="dp-bar">
+        <div class="dp-bar-inner"></div>
+      </div>
+
+      <section class="dp-stage"></section>
+
+      <footer class="dp-foot">
+        <div class="dp-foot-inner">
+          <span>Vernacular Education · Real-Time Classroom</span>
+          <span id="dp-foot-lang">Hindi · Live Display</span>
+        </div>
+      </footer>
+    </main>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/classroom-display.js"></script>
+  </body>
+</html>

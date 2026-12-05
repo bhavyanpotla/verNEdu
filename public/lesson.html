@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VEdu — Learn</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Prebuilt copy of the same Tailwind utilities, so the design holds
+         even when the CDN is unreachable or the page is opened offline. -->
+    <link rel="stylesheet" href="/css/tailwind.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/lesson.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+
+    <main class="ls-page">
+      <header class="ls-top">
+        <a href="/" class="ls-back">← Back to home</a>
+      </header>
+
+      <div class="ls-wrap">
+        <div class="ls-hero">
+          <h1 class="ls-title">Learn your way.</h1>
+          <p class="ls-sub">Pick a topic, a language and a grade. Get a lesson that fits you.</p>
+        </div>
+
+        <section class="ls-card">
+          <div class="ls-grid">
+            <div class="ls-left">
+              <div>
+                <span class="ls-label">Learning language</span>
+                <div class="ls-deckwrap">
+                  <div class="ls-deck" role="group" aria-label="Learning language" tabindex="0"></div>
+                  <span class="ls-sr" aria-live="polite">Telugu</span>
+
+                  <div class="ls-deckctl">
+                    <button type="button" class="ls-ctl" aria-label="Previous language">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3 4.5 8l5 5" /></svg>
+                    </button>
+                    <button type="button" class="ls-dice">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <rect x="4" y="4" width="16" height="16" rx="4.5" />
+                        <circle cx="9" cy="9" r="1" fill="currentColor" /><circle cx="15" cy="9" r="1" fill="currentColor" />
+                        <circle cx="9" cy="15" r="1" fill="currentColor" /><circle cx="15" cy="15" r="1" fill="currentColor" />
+                      </svg>
+                      Surprise me
+                    </button>
+                    <button type="button" class="ls-ctl" aria-label="Next language">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 3 5 5-5 5" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ls-ladder">
+                <div class="ls-gradehead">
+                  <span>Grade</span>
+                  <b>8</b>
+                </div>
+                <div class="ls-steps" role="radiogroup" aria-label="School grade"></div>
+              </div>
+            </div>
+
+            <div class="ls-right">
+              <label for="topic" class="ls-label">What do you want to learn?</label>
+              <div class="ls-q">
+                <input
+                  id="topic"
+                  class="ls-input"
+                  type="text"
+                  maxlength="200"
+                  placeholder="e.g. Photosynthesis"
+                />
+                <span class="ls-underline"></span>
+              </div>
+              <div class="ls-meta">
+                <span>Or try one of these</span>
+                <span>0/200</span>
+              </div>
+              <div class="ls-sug">
+                <button type="button" class="ls-sugchip">Photosynthesis</button>
+                <button type="button" class="ls-sugchip">Fractions</button>
+                <button type="button" class="ls-sugchip">Solar System</button>
+                <button type="button" class="ls-sugchip">Newton's laws</button>
+                <button type="button" class="ls-sugchip">Water cycle</button>
+              </div>
+
+              <div class="ls-acc">
+                <button type="button" class="ls-accbtn" aria-expanded="false" aria-controls="question-body">
+                  <span>Ask something specific<small>Optional</small></span>
+                  <span class="ls-plus" aria-hidden="true"></span>
+                </button>
+                <div class="ls-accbody" id="question-body">
+                  <div>
+                    <textarea
+                      id="question"
+                      class="ls-area"
+                      rows="3"
+                      maxlength="500"
+                      tabindex="-1"
+                      aria-label="Specific question"
+                      placeholder="Ask something specific about this topic..."
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ls-bar">
+                <span class="ls-hint">Press Enter in the topic box to start</span>
+                <button type="button" class="ls-go" disabled>
+                  Generate lesson
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="ls-info">
+          <h3>Learning in your mother tongue matters.</h3>
+          <p>
+            VEdu uses AI to simplify educational concepts and present them in a language you understand, helping make learning more accessible for students everywhere.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/lesson.js"></script>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VEdu — Teacher Console</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Prebuilt copy of the same Tailwind utilities, so the design holds
+         even when the CDN is unreachable or the page is opened offline. -->
+    <link rel="stylesheet" href="/css/tailwind.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/classroom-teacher.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+
+    <main class="tp">
+
+      <div class="tp-topbar">
+        <div class="tp-wrap tp-topbar-inner">
+          <a href="/classes" class="tp-back">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 4 7l5 4" /></svg>
+            My classes
+          </a>
+          <div class="tp-status" id="status">
+            <span class="tp-status-dot"></span>
+            Microphone Inactive
+          </div>
+          <a href="/classroom/display" target="_blank" class="tp-open-link" data-display-link>
+            Open Display <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 11 3M4.5 3H11v6.5" /></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="tp-header">
+        <div class="tp-wrap">
+          <h1 class="tp-title tp-in" style="--d:.05s">
+            Teacher <em>Console</em>
+          </h1>
+          <p class="tp-subtitle tp-in" style="--d:.18s">
+            Speak in English. Your sentences are transcribed and broadcast live to the student display.
+          </p>
+        </div>
+      </div>
+
+      <div class="tp-body tp-wrap">
+
+        <aside class="tp-left">
+
+          <div class="tp-class tp-in" style="--d:.05s">
+            <div class="tp-class-label">Class</div>
+            <div class="tp-class-name" id="className">Loading…</div>
+            <div class="tp-class-code-row">
+              <code class="tp-class-code" id="classCode">······</code>
+              <button type="button" class="tp-class-copy" id="copyCode">Copy</button>
+            </div>
+            <div class="tp-class-hint">Students type this code on <strong id="classHost">this site</strong> after logging in.</div>
+            <div class="tp-class-online"><span class="tp-online-dot"></span><span id="onlineCount">0 students online</span></div>
+          </div>
+
+          <div class="tp-mic-card tp-in" id="micCard" style="--d:.1s">
+            <div class="tp-mic-wrap" id="micWrap">
+              <div class="tp-mic-btn-inner" id="micInner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3M9 22h6"/></svg>
+              </div>
+            </div>
+            <div class="tp-wave" aria-hidden="true" id="wave"></div>
+            <p class="tp-mic-label" id="micLabel">
+              Press <strong>Start</strong> to begin transcription
+            </p>
+            <div class="tp-mic-actions" id="micActions">
+              <button class="tp-btn-start" data-action="start">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3M9 22h6"/></svg><span>Start Microphone</span>
+              </button>
+              <button class="tp-btn-clear" data-action="clear" title="Clear all sentences">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="tp-stats tp-in" style="--d:.2s">
+            <div class="tp-stat">
+              <div class="tp-stat-n" id="statSentences">0</div>
+              <div class="tp-stat-l">Sentences sent</div>
+            </div>
+            <div class="tp-stat">
+              <div class="tp-stat-n" id="statWords">0</div>
+              <div class="tp-stat-l">Words spoken</div>
+            </div>
+          </div>
+
+          <div class="tp-in" style="--d:.28s">
+            <a href="/classroom/display" target="_blank" class="tp-display-link" data-display-link>
+              <span>Open Student Display</span>
+              <span class="tp-arr" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 11 3M4.5 3H11v6.5" /></svg><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 11 3M4.5 3H11v6.5" /></svg></span>
+            </a>
+          </div>
+
+        </aside>
+
+        <div class="tp-right">
+
+          <div class="tp-interim-panel tp-in" data-spot style="--d:.14s">
+            <div class="tp-panel-head">
+              <span class="tp-panel-title">Live Transcription</span>
+              <span class="tp-panel-tag" id="panelTag">Interim</span>
+            </div>
+            <div class="tp-interim-box" id="interimBox">
+              <p class="tp-interim-placeholder">Start the microphone to see live transcription.</p>
+            </div>
+          </div>
+
+          <div class="tp-sentences-panel tp-in" style="--d:.22s">
+            <div class="tp-sentences-head">
+              <div>
+                <div class="tp-panel-title">Recognized Sentences</div>
+                <div style="font-size:13px;color:var(--dim);margin-top:4px">
+                  Finalized English sentences sent to the display
+                </div>
+              </div>
+              <div class="tp-sentences-count" id="sentCount">0 Sentences</div>
+            </div>
+
+            <div class="tp-list" id="list">
+              <div class="tp-empty">
+                <div class="tp-empty-icon"><svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 12h4M8 6v12M14 9v6M20 4v16M26 7v10M32 10v4M38 5v14M44 9v6"/></svg></div>
+                <p>No sentences recognized yet.</p>
+                <span>Your finalized speech will appear here.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/classroom-teacher.js"></script>
+  </body>
+</html>

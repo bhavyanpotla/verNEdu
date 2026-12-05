@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VEdu — Log in</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&family=Noto+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/account.css" />
+  </head>
+  <body style="background:#000">
+    <div id="navbar"></div>
+
+    <main class="ac">
+      <div class="ac-auth">
+
+        <!-- LOGIN -->
+        <section class="ac-card ac-in" data-view="login">
+          <h1>Welcome back</h1>
+          <p class="ac-lead">Log in to open or join your live classroom.</p>
+          <form data-form="login" novalidate>
+            <label class="ac-field"><span>Email</span>
+              <input class="ac-input" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@school.edu" required />
+            </label>
+            <label class="ac-field"><span>Password</span>
+              <div class="ac-pw">
+                <input class="ac-input" type="password" name="password" autocomplete="current-password" placeholder="Your password" required />
+                <button type="button" data-toggle-pw>Show</button>
+              </div>
+            </label>
+            <div class="ac-msg" role="alert" aria-live="polite"></div>
+            <button class="ac-btn" type="submit"><span>Log in</span></button>
+          </form>
+          <div class="ac-row">
+            <button class="ac-link" type="button" data-go="forgot">Forgot password?</button>
+            <button class="ac-link" type="button" data-go="signup">Create an account</button>
+          </div>
+        </section>
+
+        <!-- SIGN UP -->
+        <section class="ac-card ac-in" data-view="signup" hidden>
+          <h1>Create your account</h1>
+          <p class="ac-lead">We'll email you a 6-digit code to confirm your address.</p>
+          <form data-form="signup" novalidate>
+            <div class="ac-seg" role="group" aria-label="I am a">
+              <button type="button" data-role="student" aria-pressed="true">I'm a student</button>
+              <button type="button" data-role="teacher" aria-pressed="false">I'm a teacher</button>
+            </div>
+            <label class="ac-field"><span>Full name</span>
+              <input class="ac-input" type="text" name="name" autocomplete="name" placeholder="Your name" maxlength="60" required />
+            </label>
+            <label class="ac-field"><span>Email</span>
+              <input class="ac-input" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@school.edu" required />
+            </label>
+            <label class="ac-field"><span>Password</span>
+              <div class="ac-pw">
+                <input class="ac-input" type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required />
+                <button type="button" data-toggle-pw>Show</button>
+              </div>
+            </label>
+            <div class="ac-msg" role="alert" aria-live="polite"></div>
+            <button class="ac-btn" type="submit"><span>Send verification code</span></button>
+          </form>
+          <div class="ac-foot">Already have an account? <button class="ac-link" type="button" data-go="login">Log in</button></div>
+        </section>
+
+        <!-- VERIFY EMAIL -->
+        <section class="ac-card ac-in" data-view="verify" hidden>
+          <h1>Check your email</h1>
+          <p class="ac-lead">We sent a 6-digit code to <strong data-email></strong>. It expires in 10 minutes.</p>
+          <form data-form="verify" novalidate>
+            <input class="ac-input ac-otp" type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit code" required />
+            <div class="ac-msg" role="alert" aria-live="polite"></div>
+            <button class="ac-btn" type="submit"><span>Verify &amp; continue</span></button>
+          </form>
+          <div class="ac-row">
+            <button class="ac-link" type="button" data-resend="signup">Resend code</button>
+            <button class="ac-link" type="button" data-go="signup">Use a different email</button>
+          </div>
+        </section>
+
+        <!-- FORGOT -->
+        <section class="ac-card ac-in" data-view="forgot" hidden>
+          <h1>Reset your password</h1>
+          <p class="ac-lead">Enter your account email and we'll send you a code.</p>
+          <form data-form="forgot" novalidate>
+            <label class="ac-field"><span>Email</span>
+              <input class="ac-input" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@school.edu" required />
+            </label>
+            <div class="ac-msg" role="alert" aria-live="polite"></div>
+            <button class="ac-btn" type="submit"><span>Send reset code</span></button>
+          </form>
+          <div class="ac-foot"><button class="ac-link" type="button" data-go="login">← Back to log in</button></div>
+        </section>
+
+        <!-- RESET -->
+        <section class="ac-card ac-in" data-view="reset" hidden>
+          <h1>Choose a new password</h1>
+          <p class="ac-lead">Enter the code we emailed to <strong data-email></strong> and pick a new password.</p>
+          <form data-form="reset" novalidate>
+            <input class="ac-input ac-otp" type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit code" required />
+            <label class="ac-field" style="margin-top:14px"><span>New password</span>
+              <div class="ac-pw">
+                <input class="ac-input" type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required />
+                <button type="button" data-toggle-pw>Show</button>
+              </div>
+            </label>
+            <div class="ac-msg" role="alert" aria-live="polite"></div>
+            <button class="ac-btn" type="submit"><span>Update password &amp; log in</span></button>
+          </form>
+          <div class="ac-row">
+            <button class="ac-link" type="button" data-resend="reset">Resend code</button>
+            <button class="ac-link" type="button" data-go="login">Back to log in</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

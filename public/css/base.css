@@ -1,0 +1,66 @@
+/* ==========================================================================
+   VEdu — base stylesheet
+   Port of app/globals.css + the font variables that next/font used to inject.
+   ========================================================================== */
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Font stacks — one per script, same names the original layout used. */
+  --f-en: "Noto Sans", system-ui, sans-serif;
+  --f-hi: "Noto Sans Devanagari", "Noto Sans", system-ui, sans-serif;
+  --f-bn: "Noto Sans Bengali", "Noto Sans", system-ui, sans-serif;
+  --f-gu: "Noto Sans Gujarati", "Noto Sans", system-ui, sans-serif;
+  --f-kn: "Noto Sans Kannada", "Noto Sans", system-ui, sans-serif;
+  --f-ta: "Noto Sans Tamil", "Noto Sans", system-ui, sans-serif;
+  --f-te: "Noto Sans Telugu", "Noto Sans", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--f-en), var(--f-hi), var(--f-bn), var(--f-gu), var(--f-kn),
+    var(--f-ta), var(--f-te), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+main {
+  min-height: calc(100vh - 72px);
+}
+
+/* Keep the language-aware font switching the original pages relied on. */
+[lang="hi"] { font-family: var(--f-hi); }
+[lang="bn"] { font-family: var(--f-bn); }
+[lang="gu"] { font-family: var(--f-gu); }
+[lang="kn"] { font-family: var(--f-kn); }
+[lang="ta"] { font-family: var(--f-ta); }
+[lang="te"] { font-family: var(--f-te); }
+[lang="mr"] { font-family: var(--f-hi); }
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}

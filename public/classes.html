@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VEdu — My classes</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&family=Noto+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/account.css" />
+  </head>
+  <body style="background:#000">
+    <div id="navbar"></div>
+
+    <main class="ac">
+      <div class="ac-wrap">
+
+        <div class="ac-top ac-in">
+          <div>
+            <h1 class="ac-title" id="title">Your <em>classes</em></h1>
+          </div>
+          <div class="ac-who" id="who"></div>
+        </div>
+        <p class="ac-sub ac-in" style="--d:.08s" id="sub"></p>
+        <div class="ac-notice" id="notice" hidden></div>
+
+        <!-- TEACHER: create + manage -->
+        <section class="ac-panel ac-in" style="--d:.14s" id="teacherPanel" hidden>
+          <h2>Create a class</h2>
+          <p>Each class gets its own random join code. Share it with your students — they can type it on any device.</p>
+          <form class="ac-inline" id="createForm" novalidate>
+            <input class="ac-input" id="className" type="text" maxlength="60" placeholder="e.g. Class 9A · Science" aria-label="Class name" autocomplete="off" />
+            <button class="ac-btn" type="submit"><span>Create class</span></button>
+          </form>
+          <div class="ac-msg" id="createMsg" role="alert" aria-live="polite"></div>
+          <div class="ac-list" id="ownedList"></div>
+        </section>
+
+        <!-- EVERYONE: join by code -->
+        <section class="ac-panel ac-in" style="--d:.2s" id="joinPanel">
+          <h2>Join a class</h2>
+          <p>Enter the 6-character code your teacher gave you.</p>
+          <form class="ac-inline" id="joinForm" novalidate>
+            <input class="ac-input ac-code-in" id="joinCode" type="text" maxlength="9" placeholder="ABC123" aria-label="Class code" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+            <button class="ac-btn" type="submit"><span>Join class</span></button>
+          </form>
+          <div class="ac-msg" id="joinMsg" role="alert" aria-live="polite"></div>
+          <div class="ac-list" id="joinedList"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/classes.js"></script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+# Netlify deployment — static pages from public/, AI routes as functions.
+[build]
+  # Nothing to build — the HTML, CSS and JS are committed as-is.
+  command = "echo 'No build step: static files and functions are committed.'"
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+
+# --- API routes -> serverless functions -----------------------------------
+[[redirects]]
+  from = "/api/translate"
+  to = "/.netlify/functions/translate"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/tts"
+  to = "/.netlify/functions/tts"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/quiz"
+  to = "/.netlify/functions/quiz"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/lesson"
+  to = "/.netlify/functions/lesson"
+  status = 200
+  force = true
+
+# --- clean URLs, matching the paths the pages link to ---------------------
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/translate"
+  to = "/translate.html"
+  status = 200
+
+[[redirects]]
+  from = "/lesson"
+  to = "/lesson.html"
+  status = 200
+
+[[redirects]]
+  from = "/quiz"
+  to = "/quiz.html"
+  status = 200
+
+[[redirects]]
+  from = "/pdf"
+  to = "/pdf.html"
+  status = 200
+
+[[redirects]]
+  from = "/dashboard"
+  to = "/dashboard.html"
+  status = 200
+
+[[redirects]]
+  from = "/classroom"
+  to = "/classroom.html"
+  status = 200
+
+[[redirects]]
+  from = "/classroom/teacher"
+  to = "/classroom-teacher.html"
+  status = 200
+
+[[redirects]]
+  from = "/classroom/display"
+  to = "/classroom-display.html"
+  status = 200

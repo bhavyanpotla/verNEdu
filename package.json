@@ -1,0 +1,27 @@
+{
+  "name": "xx1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VEdu \u2014 an AI-powered multilingual education platform, as plain HTML, CSS and JavaScript.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build:css": "tailwindcss -i ./tailwind/input.css -o ./public/css/tailwind.css --content \"./public/**/*.html,./public/js/*.js\" --minify"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "education",
+    "multilingual",
+    "translation",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

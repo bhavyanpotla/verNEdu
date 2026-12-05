@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VEdu — Translate</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Prebuilt copy of the same Tailwind utilities, so the design holds
+         even when the CDN is unreachable or the page is opened offline. -->
+    <link rel="stylesheet" href="/css/tailwind.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/translate.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+
+    <main class="tr-page">
+      <header class="tr-top">
+        <a href="/" class="tr-back">← Back to home</a>
+      </header>
+
+      <div class="tr-wrap">
+        <div class="tr-hero">
+          <h1 class="tr-title">Say it in any language.</h1>
+          <p class="tr-sub">Translate words, sentences and ideas across eight languages.</p>
+        </div>
+
+        <section class="tr-card">
+          <div class="tr-route">
+            <div class="tr-port">
+              <span class="tr-label">From</span>
+              <button
+                type="button"
+                class="tr-ring"
+                aria-pressed="false"
+                aria-label="From English. Select, then choose a language."
+              >
+                <b lang="en">English</b>
+              </button>
+              <span class="tr-pname">English</span>
+            </div>
+            <div class="tr-link">
+              <span class="tr-wire"></span>
+              <i class="tr-bit"></i><i class="tr-bit"></i><i class="tr-bit"></i>
+              <button type="button" class="tr-swap" aria-label="Swap languages">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(0deg)">
+                  <path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" />
+                </svg>
+              </button>
+            </div>
+            <div class="tr-port">
+              <span class="tr-label">To</span>
+              <button
+                type="button"
+                class="tr-ring"
+                data-armed="true"
+                aria-pressed="true"
+                aria-label="To Telugu. Select, then choose a language."
+              >
+                <b lang="te">తెలుగు</b>
+              </button>
+              <span class="tr-pname">Telugu</span>
+            </div>
+          </div>
+
+          <div class="tr-tray" role="group" aria-label="Languages">
+            <button type="button" lang="en" class="tr-chip" data-role="From">English</button>
+            <button type="button" lang="hi" class="tr-chip">हिन्दी</button>
+            <button type="button" lang="bn" class="tr-chip">বাংলা</button>
+            <button type="button" lang="mr" class="tr-chip">मराठी</button>
+            <button type="button" lang="te" class="tr-chip" data-role="To">తెలుగు</button>
+            <button type="button" lang="ta" class="tr-chip">தமிழ்</button>
+            <button type="button" lang="gu" class="tr-chip">ગુજરાતી</button>
+            <button type="button" lang="kn" class="tr-chip">ಕನ್ನಡ</button>
+          </div>
+          <p class="tr-tip">Drag a language onto a port, or tap one to set the glowing port.</p>
+
+          <div class="tr-panes">
+            <div>
+              <div class="tr-paneHead">
+                <label for="source-text">Original text</label>
+                <span class="tr-count">0/5000<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2" /><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="56.548667764616276" stroke-dashoffset="56.548667764616276" transform="rotate(-90 12 12)" /></svg></span>
+              </div>
+              <textarea
+                id="source-text"
+                class="tr-field"
+                lang="en"
+                rows="9"
+                maxlength="5000"
+                placeholder="Enter the text you want to translate..."
+              ></textarea>
+            </div>
+
+            <div>
+              <div class="tr-paneHead">
+                <span id="translated-label">Translation</span>
+              </div>
+              <div class="tr-out" lang="te" aria-live="polite" aria-labelledby="translated-label"><span class="tr-ph">Your translation will appear here.</span></div>
+            </div>
+          </div>
+
+          <div class="tr-bar">
+            <span class="tr-hint">Press Ctrl / ⌘ + Enter to translate</span>
+            <button type="button" class="tr-go" disabled>
+              Translate
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <p class="tr-facts">8 languages · AI-powered · Instant results</p>
+      </div>
+    </main>
+
+    <script src="/js/shared.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/translate.js"></script>
+  </body>
+</html>

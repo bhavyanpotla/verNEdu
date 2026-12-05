@@ -1,0 +1,9 @@
+/* ==========================================================================
+   VEdu — /pdf page stylesheet
+   Ported from app/pdf/page.tsx and components/PdfPreview.tsx.
+
+   Neither file carries a <style> block or a `const CSS` template literal: the
+   page is styled entirely with Tailwind utility classes (emitted verbatim as
+   `class="..."` in js/pdf.js) against the Tailwind Play CDN loaded in the page
+   <head>. There is therefore nothing to copy here, and nothing has been added.
+   ========================================================================== */
